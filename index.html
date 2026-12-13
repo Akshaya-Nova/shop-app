@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Mini Shop</h1>
+    <p class="demo-note">Demo store with made-up products. No real payments.</p>
+  </header>
+
+  <main class="layout">
+    <section aria-labelledby="catalogue-title">
+      <div class="section-head">
+        <h2 id="catalogue-title">Products</h2>
+        <label for="category" class="sr-only">Filter by category</label>
+        <select id="category"></select>
+      </div>
+      <div id="catalogue" class="catalogue"></div>
+    </section>
+
+    <aside class="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Your cart <span id="cart-count" class="badge">0</span></h2>
+
+      <p id="empty-cart" class="empty">Your cart is empty. Add something from the list.</p>
+
+      <div id="cart-table-wrap" class="table-wrap" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Qty</th>
+              <th scope="col">Total</th>
+              <th scope="col"><span class="sr-only">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody id="cart-body"></tbody>
+        </table>
+      </div>
+
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+        <div><dt>Delivery</dt><dd id="delivery"></dd></div>
+        <div class="grand"><dt>Total</dt><dd id="total"></dd></div>
+      </dl>
+      <p class="note">Delivery is free on orders of &#8377;500 or more, otherwise &#8377;40.</p>
+
+      <button type="button" id="checkout-btn" class="primary" disabled>Checkout preview</button>
+      <button type="button" id="clear-btn" class="link" hidden>Clear cart</button>
+    </aside>
+  </main>
+
+  <dialog id="checkout-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Order summary</h2>
+    <p class="demo-banner">This is a demonstration only. No payment is taken and no personal or card details are collected.</p>
+    <ul id="summary-list"></ul>
+    <dl class="totals" id="summary-totals"></dl>
+    <button type="button" id="close-dialog" class="primary">Close</button>
+  </dialog>
+</body>
+</html>
